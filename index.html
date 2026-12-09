@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Fash90Hz">
+<meta name="description" content="AMF ID, asisten AI chat oleh Fash90Hz">
+<title>AMF ID</title>
+<style>
+:root{--bg:#090203;--bg2:#110406;--bg3:#190609;--tx:#F3E6E7;--mut:#9d7c80;--red:#DC143C;--line:#3b1419;--card:#190609;--ub:#2b0c12;--code:#0c0203}
+[data-theme=light]{--bg:#FDF6F6;--bg2:#F9EBEC;--bg3:#F3DCDE;--tx:#2a0b0f;--mut:#8a5d62;--red:#B0102E;--line:#EBC6CA;--card:#FFFFFF;--ub:#F7DEE1;--code:#FBEFF0}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 10px;transition:.15s}
+button:hover{border-color:var(--red);color:var(--red)}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.pri:hover{color:#fff;filter:brightness(1.1)}
+select,#q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;outline:0}
+#q{width:100%}
+.iconbtn{padding:6px 9px;font-size:16px;line-height:1}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.mut{color:var(--mut)}
+.sm{font-size:12px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.6px;font-weight:700;border:1px solid var(--red);color:var(--red);padding:2px 9px;border-radius:99px;white-space:nowrap}
+.mono{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 6px;border:2px solid var(--red);border-radius:4px;font:700 14px Georgia,"Times New Roman",serif;letter-spacing:1px;color:var(--red)}
+.deco{position:fixed;pointer-events:none;z-index:0;opacity:.3}
+[data-theme=light] .deco{opacity:.08}
+#splash{position:fixed;inset:0;z-index:100;background:#070102;color:#F3E6E7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;overflow:hidden;transition:opacity .45s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash>:not(#drips){position:relative;z-index:1}
+#drips{position:absolute;inset:0;pointer-events:none;z-index:0}
+.drip{position:absolute;top:0;width:3px;height:0;border-radius:0 0 4px 4px;background:linear-gradient(#4a0006,#DC143C);animation:drip 2.2s ease-in infinite}
+@keyframes drip{0%{height:0;opacity:1}75%{height:36vh;opacity:1}100%{height:36vh;opacity:0}}
+.halo{position:relative;width:120px;height:120px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;margin:auto;width:120px;height:120px;border-radius:50%;border:2px solid var(--red);animation:pulse 1.8s ease-out infinite}
+.ring+.ring{animation-delay:.9s}
+@keyframes pulse{from{transform:scale(1);opacity:.85}to{transform:scale(2.1);opacity:0}}
+.halo .mono{width:120px;height:120px;min-width:0;font-size:36px;background:#070102;position:relative;z-index:1}
+.title{font-size:44px;margin:6px 0 0;letter-spacing:2px;font-weight:700}
+.barw{width:min(260px,70vw);height:4px;background:#2a0a0e;border-radius:4px;overflow:hidden}
+.barw i{display:block;height:100%;width:0;background:var(--red);animation:load 2s linear forwards}
+@keyframes load{to{width:100%}}
+#app{position:relative;z-index:1;display:none;height:100vh;height:100dvh;width:100%;overflow:hidden}
+#app.on{display:flex}
+aside{width:272px;flex:none;background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.top{padding:14px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+#list{flex:1;overflow-y:auto;padding:8px;min-height:0}
+.item{display:flex;align-items:center;gap:6px;padding:8px;border-radius:8px;cursor:pointer}
+.item:hover,.item.on{background:var(--bg3)}
+.item .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.item .acts{display:none;gap:3px;flex:none}
+.item:hover .acts,.item.on .acts{display:flex}
+@media(hover:none){.item .acts{display:flex}}
+.item .acts button{padding:2px 5px;font-size:12px;border-radius:6px}
+.foot{padding:12px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:12px}
+main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg);flex-wrap:wrap}
+#menuBtn{display:none}
+#log{flex:1;overflow-y:auto;padding:12px 0 20px;min-height:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+.empty{text-align:center;margin-top:14vh}
+.big{font-size:30px;margin:0 0 8px;line-height:1.25}
+.msg{margin:22px 0}
+.who{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);margin-bottom:6px}
+.msg.u{display:flex;flex-direction:column;align-items:flex-end}
+.msg.u .body{background:var(--ub);border-radius:16px;padding:10px 15px;max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.a .body{font-size:16px;overflow-wrap:anywhere}
+.body h3,.body h4,.body h5{font-family:Georgia,"Times New Roman",serif;line-height:1.3;margin:16px 0 8px}
+.body h3{font-size:23px}.body h4{font-size:20px}.body h5{font-size:17px}
+.body p{margin:8px 0}
+.body ul,.body ol{padding-left:22px;margin:8px 0}
+.body blockquote{margin:10px 0;padding:4px 14px;border-left:3px solid var(--red);color:var(--mut)}
+.body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
+.body pre{background:var(--code);border:1px solid var(--line);border-radius:10px;overflow-x:auto;margin:12px 0}
+.body pre code{display:block;background:none;border:0;padding:10px 14px;font-size:13px;white-space:pre}
+.body pre .lang{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);padding:6px 8px 0 14px}
+.body pre .cp{padding:2px 8px;font-size:11px}
+.body table{border-collapse:collapse;margin:12px 0;display:block;overflow-x:auto;max-width:100%}
+.body td,.body th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.body th{background:var(--bg3)}
+.acts-m{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.acts-m button{font-size:12px;padding:3px 9px}
+.msg.u .acts-m{justify-content:flex-end}
+img.th{display:block;max-width:220px;max-height:200px;border-radius:12px;margin-bottom:6px;cursor:zoom-in}
+.typing::after{content:"▍";color:var(--red);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+#comp{flex:none;padding:8px 16px 4px}
+.box{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:8px 10px}
+.prev:empty{display:none}
+.thumb{position:relative;display:inline-block;margin:6px 0 2px}
+.thumb img{display:block;width:56px;height:56px;object-fit:cover;border-radius:8px}
+#rmImg{position:absolute;top:-6px;right:-6px;padding:0 6px;border-radius:99px;background:var(--red);color:#fff;border:0;font-size:12px;line-height:1.6}
+.row{display:flex;align-items:flex-end;gap:6px}
+#inp{flex:1;min-width:0;background:transparent;border:0;outline:0;resize:none;padding:8px 6px;max-height:180px;line-height:1.5;font-size:15px}
+.mic.on,#mic.on{background:var(--red);color:#fff;border-color:var(--red)}
+.send{min-width:44px;padding:8px 14px}
+.cred{text-align:center;font-size:11.5px;color:var(--mut);padding:8px 0 6px}
+#art{display:none;width:46%;min-width:300px;flex-direction:column;border-left:1px solid var(--line);background:var(--bg2)}
+#art.on{display:flex}
+#art .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#frame{flex:1;width:100%;border:0;background:#fff;min-height:0}
+#scrim{display:none}
+#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--red);color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:95}
+#toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.modal.on{display:flex}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:400px;width:100%;text-align:center}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:90;padding:14px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media(max-width:820px){
+#menuBtn{display:inline-block}
+aside{position:fixed;left:0;top:0;bottom:0;width:84%;max-width:310px;z-index:50;transform:translateX(-105%);transition:transform .25s;box-shadow:8px 0 30px rgba(0,0,0,.4)}
+aside.open{transform:none}
+#scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+#art{position:fixed;inset:0;width:100%;min-width:0;z-index:60}
+}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div id="drips"></div>
+  <div class="halo"><span class="ring"></span><span class="ring"></span><span class="mono">AMF</span></div>
+  <h1 class="serif title">AMF ID</h1>
+  <div class="barw"><i></i></div>
+  <div class="sm mut">Developer: <b>Fash90Hz</b></div>
+  <span class="badge">∞ UNLIMITED FREE</span>
+  <button class="pri" id="enter">Masuk Sekarang</button>
+</div>
+
+<svg class="deco" style="top:-60px;right:-70px" width="240" height="240" viewBox="0 0 200 200" aria-hidden="true"><path fill="#DC143C" d="M92 18c-22 34-38 60-38 88 0 25 17 46 40 46 26 0 40-20 40-44 0-30-22-56-42-90z"/><circle cx="160" cy="150" r="9" fill="#8b0000"/><circle cx="168" cy="162" r="4" fill="#8b0000"/></svg>
+<svg class="deco" style="bottom:-70px;left:-60px" width="260" height="260" viewBox="0 0 200 200" aria-hidden="true"><path fill="#8b0000" d="M40 120c0-26 22-48 48-60 18-8 40 2 52 18 14 18 14 42 4 60-10 18-28 30-54 30-24 0-50-16-50-48z"/><circle cx="168" cy="40" r="6" fill="#DC143C"/></svg>
+
+<div id="app">
+  <aside id="side">
+    <div class="top">
+      <div class="brand"><span class="mono">AMF</span><div><div class="serif" style="font-size:18px;font-weight:700">AMF ID</div><span class="badge">∞ UNLIMITED FREE</span></div></div>
+      <button class="pri" id="newBtn">＋ Chat baru</button>
+      <input id="q" type="search" placeholder="Cari riwayat…">
+    </div>
+    <div id="list"></div>
+    <div class="foot">
+      <div class="mut">Developer: <b>Fash90Hz</b></div>
+      <button id="aboutBtn">Tentang AMF ID</button>
+    </div>
+  </aside>
+  <div id="scrim"></div>
+  <main>
+    <header>
+      <button class="iconbtn" id="menuBtn" title="Riwayat">☰</button>
+      <span class="serif" style="font-weight:700;font-size:18px">AMF ID</span>
+      <span class="badge">∞ UNLIMITED FREE</span>
+      <span style="flex:1"></span>
+      <select id="model" title="Pilih model">
+        <option>AMF Sonnet 3.5</option>
+        <option>AMF Opus 3</option>
+        <option>AMF Haiku 3.5</option>
+      </select>
+      <button class="iconbtn" id="themeBtn" title="Ganti tema">🌓</button>
+    </header>
+    <div id="log"></div>
+    <div id="comp">
+      <div class="box" id="drop">
+        <div class="prev" id="prev"></div>
+        <div class="row">
+          <button class="iconbtn" id="attach" title="Lampirkan gambar">🖼️</button>
+          <textarea id="inp" rows="1" placeholder="Tulis pesan… (Enter kirim, Shift+Enter baris baru)"></textarea>
+          <button class="iconbtn" id="mic" title="Dikte suara">🎤</button>
+          <button class="pri send" id="send">Kirim</button>
+        </div>
+      </div>
+      <div class="cred">Dibuat oleh <b>Fash90Hz</b> · AMF ID</div>
+    </div>
+  </main>
+  <section id="art">
+    <div class="bar">
+      <b class="serif" style="flex:1">Live Artifact Preview</b>
+      <button id="artRe">↻ Muat ulang</button>
+      <button id="artCp">Salin kode</button>
+      <button id="artDl">⤓ Unduh</button>
+      <button id="artX">✕</button>
+    </div>
+    <iframe id="frame" sandbox="allow-scripts" title="Pratinjau artifact"></iframe>
+  </section>
+</div>
+<script>setTimeout(function(){var s=document.getElementById("splash"),a=document.getElementById("app");if(s)s.classList.add("hide");if(a)a.classList.add("on")},2000);</script>
+
+<div class="modal" id="about"><div class="card">
+  <span class="mono" style="min-width:56px;height:56px;font-size:18px">AMF</span>
+  <h2 class="serif" style="margin:12px 0 4px">AMF ID</h2>
+  <p class="sm mut">Asisten AI berkas tunggal, dikembangkan oleh <b>Fash90Hz</b>.</p>
+  <p><span class="badge">∞ UNLIMITED FREE</span></p>
+  <p class="sm mut">Riwayat obrolan disimpan di browser ini.</p>
+  <button class="pri" id="aboutX">Tutup</button>
+</div></div>
+<div id="lb"><img id="lbImg" alt="Pratinjau gambar"></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="toast"></div>
+
+<script>
+/* ===== KONFIGURASI (isi di sini) ===== */
+const apiKey = "";
+const EMBEDDED_GEMINI_API_KEY = "";
+const CLOUD_FALLBACK_URL = "";
+const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+let entered = false, chats = [], curId = null, busy = false, stopFlag = false, pendingImg = null, abortCtl = null, rec = null, artCode = "";
+const mem = new Map();
+const SafeStorage = {
+  get(k) { try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {} return mem.has(k) ? mem.get(k) : null; },
+  set(k, v) { mem.set(k, v); try { localStorage.setItem(k, v); } catch (e) { try { localStorage.removeItem(k); } catch (_) {} } }
+};
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+/* Failsafe splash: selalu terbuka maksimal 2 detik */
+function enter() {
+  if (entered) return;
+  entered = true;
+  const s = $("#splash");
+  if (s) { s.classList.add("hide"); setTimeout(() => s.remove(), 500); }
+  $("#app").classList.add("on");
+}
+setTimeout(enter, 2000);
+
+const cur = () => chats.find(c => c.id === curId) || null;
+const save = () => SafeStorage.set("amf_chats_v1", JSON.stringify(chats));
+function load() {
+  try { chats = JSON.parse(SafeStorage.get("amf_chats_v1") || "[]"); if (!Array.isArray(chats)) chats = []; } catch (e) { chats = []; }
+  curId = chats.length ? chats[0].id : null;
+}
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 1400);
+}
+
+/* ===== Markdown aman (escape dulu, lalu format) ===== */
+function fmt(s) {
+  return s.replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+}
+function inline(t) {
+  const out = [];
+  let list = null, tbl = [];
+  const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  const flushTbl = () => {
+    if (!tbl.length) return;
+    const rows = tbl.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r))
+      .map(r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+    out.push("<table>" + rows.map((r, i) => "<tr>" + r.map(c => i ? `<td>${fmt(c)}</td>` : `<th>${fmt(c)}</th>`).join("") + "</tr>").join("") + "</table>");
+    tbl = [];
+  };
+  for (const l of esc(t).split("\n")) {
+    if (/^\s*\|/.test(l)) { closeList(); tbl.push(l); continue; }
+    flushTbl();
+    let m;
+    if ((m = /^(#{1,3})\s+(.*)$/.exec(l))) { closeList(); const n = m[1].length + 2; out.push(`<h${n}>${fmt(m[2])}</h${n}>`); }
+    else if ((m = /^\s*[-*]\s+(.*)$/.exec(l))) { if (list !== "ul") { closeList(); out.push("<ul>"); list = "ul"; } out.push(`<li>${fmt(m[1])}</li>`); }
+    else if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(l))) { if (list !== "ol") { closeList(); out.push("<ol>"); list = "ol"; } out.push(`<li>${fmt(m[1])}</li>`); }
+    else if ((m = /^&gt;\s?(.*)$/.exec(l))) { closeList(); out.push(`<blockquote>${fmt(m[1])}</blockquote>`); }
+    else if (!l.trim()) { closeList(); }
+    else { closeList(); out.push(`<p>${fmt(l)}</p>`); }
+  }
+  closeList(); flushTbl();
+  return out.join("");
+}
+function md(src) {
+  return String(src).split("```").map((p, i) => {
+    if (i % 2 === 0) return inline(p);
+    const nl = p.indexOf("\n");
+    const lang = nl >= 0 ? p.slice(0, nl).trim() : "";
+    const code = (nl >= 0 ? p.slice(nl + 1) : p).replace(/\n$/, "");
+    return `<pre><div class="lang"><span>${esc(lang || "kode")}</span><button class="cp">Salin</button></div><code>${esc(code)}</code></pre>`;
+  }).join("");
+}
+function findArtifact(t) {
+  const m = /```html\s*\n([\s\S]*?)```/i.exec(t || "");
+  return m && /<!doctype|<html|<body/i.test(m[1]) ? m[1] : null;
+}
+
+/* ===== Render ===== */
+function renderAll() { renderList(); renderLog(); syncModel(); }
+function syncModel() { const c = cur(); if (c && c.model) $("#model").value = c.model; }
+function renderList() {
+  const q = $("#q").value.trim().toLowerCase();
+  const items = chats
+    .filter(c => c.msgs.length || c.id === curId)
+    .filter(c => !q || c.title.toLowerCase().includes(q) || c.msgs.some(m => (m.text || "").toLowerCase().includes(q)))
+    .sort((a, b) => (b.pinned - a.pinned) || (b.updated - a.updated));
+  $("#list").innerHTML = items.length
+    ? items.map(c => `<div class="item${c.id === curId ? " on" : ""}" data-id="${c.id}"><span class="t">${c.pinned ? "📌 " : ""}${esc(c.title)}</span><span class="acts"><button data-act="pin" title="Pin">📌</button><button data-act="ren" title="Ubah nama">✎</button><button data-act="exp" title="Ekspor .MD">⤓</button><button data-act="del" title="Hapus">🗑</button></span></div>`).join("")
+    : '<div class="mut sm" style="padding:10px">Belum ada riwayat.</div>';
+}
+function msgHTML(m, i, live) {
+  if (m.role === "user") {
+    const img = m.img ? `<img class="th" src="${esc(m.img)}" data-zoom alt="Lampiran">` : "";
+    return `<div class="msg u" data-i="${i}"><div class="who">Kamu</div><div class="body">${img}${esc(m.text)}</div><div class="acts-m"><button data-act="edit">✎ Edit</button></div></div>`;
+  }
+  const art = findArtifact(m.text) ? '<button data-act="art">▣ Pratinjau</button>' : "";
+  const acts = m.text && !live ? `<button data-act="copy">Salin</button><button data-act="tts">🔊 Baca</button><button data-act="regen">↻ Buat ulang</button>${art}` : "";
+  const body = m.text ? md(m.text) + (live ? '<span class="typing"></span>' : "") : '<span class="typing"></span>';
+  return `<div class="msg a" data-i="${i}"><div class="who">${esc(m.model || "AMF ID")}</div><div class="body">${body}</div><div class="acts-m">${acts}</div></div>`;
+}
+function renderLog() {
+  const c = cur(), log = $("#log");
+  if (!c || !c.msgs.length) {
+    log.innerHTML = '<div class="wrap empty"><div class="serif big">Apa yang ingin kamu buat hari ini?</div><p class="mut">AMF ID siap membantu menulis, coding, dan riset. Ketik pesan atau tempel gambar untuk memulai.</p></div>';
+    return;
+  }
+  const n = c.msgs.length;
+  log.innerHTML = '<div class="wrap">' + c.msgs.map((m, i) => msgHTML(m, i, busy && i === n - 1)).join("") + "</div>";
+  scrollEnd(true);
+}
+function scrollEnd(force) {
+  const L = $("#log");
+  if (force || L.scrollHeight - L.scrollTop - L.clientHeight < 160) L.scrollTop = L.scrollHeight;
+}
+function paintLast(am) {
+  const c = cur();
+  const idx = c ? c.msgs.indexOf(am) : -1;
+  const el = idx >= 0 ? document.querySelector(`.msg[data-i="${idx}"] .body`) : null;
+  if (el) el.innerHTML = (am.text ? md(am.text) : "") + '<span class="typing"></span>';
+  scrollEnd(false);
+}
+function renderPreview() {
+  $("#prev").innerHTML = pendingImg ? `<div class="thumb"><img src="${esc(pendingImg)}" alt="Pratinjau"><button id="rmImg" title="Hapus">×</button></div>` : "";
+}
+function autoGrow() { const t = $("#inp"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 180) + "px"; }
+function setBusy(b) { $("#send").textContent = b ? "■ Hentikan" : "Kirim"; }
+
+/* ===== Riwayat ===== */
+function newChat() {
+  const kosong = chats.find(c => !c.msgs.length);
+  if (kosong) { curId = kosong.id; renderAll(); closeSide(); return; }
+  const c = { id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), title: "Obrolan baru", pinned: false, model: $("#model").value, updated: Date.now(), msgs: [] };
+  chats.unshift(c); curId = c.id;
+  save(); renderAll(); closeSide(); $("#inp").focus();
+}
+function listClick(e) {
+  const item = e.target.closest(".item");
+  if (!item) return;
+  const c = chats.find(x => x.id === item.dataset.id);
+  if (!c) return;
+  const b = e.target.closest("button");
+  if (!b) { curId = c.id; renderAll(); closeSide(); return; }
+  const act = b.dataset.act;
+  if (act === "exp") return exportMD(c);
+  if (act === "pin") c.pinned = !c.pinned;
+  else if (act === "ren") { const n = prompt("Nama baru:", c.title); if (n && n.trim()) c.title = n.trim().slice(0, 80); }
+  else if (act === "del") {
+    if (!confirm("Hapus percakapan ini?")) return;
+    chats = chats.filter(x => x !== c);
+    if (curId === c.id) curId = chats.length ? chats[0].id : null;
+  }
+  save(); renderAll();
+}
+function exportMD(c) {
+  let s = `# ${c.title}\n\n_Diekspor dari AMF ID · Developer: Fash90Hz_\n\n`;
+  c.msgs.forEach(m => { s += `## ${m.role === "user" ? "Pengguna" : "AMF ID"}\n\n${m.text || ""}${m.img ? "\n\n_(lampiran gambar)_" : ""}\n\n`; });
+  const name = (c.title || "chat").replace(/[^\w\- ]+/g, "").trim().slice(0, 50) || "chat";
+  download(name + ".md", s, "text/markdown");
+}
+function download(name, data, type) {
+  const u = URL.createObjectURL(new Blob([data], { type }));
+  const a = document.createElement("a");
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 1500);
+}
+function copyText(t) {
+  const done = () => toast("Disalin");
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { toast("Gagal menyalin"); }
+    ta.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
+  else fallback();
+}
+
+/* ===== Kirim & generasi ===== */
+async function sendMessage() {
+  if (busy) return;
+  const inp = $("#inp"), t = inp.value.trim();
+  if (!t && !pendingImg) return;
+  if (!cur()) newChat();
+  const c = cur();
+  c.msgs.push({ role: "user", text: t, img: pendingImg || null });
+  if (c.msgs.length === 1) c.title = (t || "Percakapan gambar").slice(0, 44);
+  c.model = $("#model").value;
+  pendingImg = null; inp.value = ""; autoGrow(); renderPreview();
+  c.updated = Date.now(); save(); renderAll();
+  await generate();
+}
+function stopGen() { stopFlag = true; if (abortCtl) abortCtl.abort(); }
+
+async function generate() {
+  const c = cur();
+  if (!c || busy) return;
+  busy = true; stopFlag = false; setBusy(true);
+  const model = $("#model").value;
+  const am = { role: "assistant", text: "", model };
+  c.msgs.push(am);
+  renderLog();
+  let out = "";
+  try { out = await callAI(c.msgs.slice(0, -1), model); }
+  catch (e) { if (e.name !== "AbortError") out = `⚠️ Gagal menghubungi AI: ${e.message || "error tidak diketahui"}. Periksa koneksi lalu coba lagi.`; }
+  await typeOut(am, out);
+  const idx = c.msgs.indexOf(am);
+  if (!am.text.trim() && idx >= 0) c.msgs.splice(idx, 1);
+  c.updated = Date.now();
+  busy = false; setBusy(false);
+  save(); renderAll();
+  openArt(findArtifact(am.text));
+}
+function typeOut(am, full) {
+  return new Promise(resolve => {
+    let i = 0;
+    const step = Math.max(2, Math.ceil(full.length / 220));
+    const tick = () => {
+      if (stopFlag) { am.text = full.slice(0, i); resolve(); return; }
+      i = Math.min(full.length, i + step);
+      am.text = full.slice(0, i);
+      paintLast(am);
+      if (i < full.length) setTimeout(tick, 16); else resolve();
+    };
+    tick();
+  });
+}
+
+/* Multi-jalur: /api/chat (Vercel) → Gemini langsung → cadangan cloud tanpa kunci */
+async function callAI(hist, model) {
+  const msgs = hist.slice(-12);
+  abortCtl = new AbortController();
+  const sig = abortCtl.signal;
+  const sys = `Kamu adalah ${model}, asisten AI dari AMF ID yang dikembangkan oleh Fash90Hz. Jawab dengan jelas dalam bahasa pengguna dan gunakan Markdown bila perlu.`;
+  const routes = [
+    async () => {
+      const r = await fetch("/api/chat", {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: sig,
+        body: JSON.stringify({ model, system: sys, messages: msgs.map(m => ({ role: m.role, content: m.text, image: m.img || null })) })
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      return d.text || d.reply || "";
+    },
+    async () => {
+      const key = apiKey || EMBEDDED_GEMINI_API_KEY;
+      if (!key) throw new Error("kunci API belum diisi");
+      const r = await fetch(GEMINI_URL, {
+        method: "POST", signal: sig,
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sys }] },
+          contents: msgs.map(m => {
+            const parts = [];
+            const mm = m.img && m.img.match(/^data:(.*?);base64,(.*)$/);
+            if (mm) parts.push({ inline_data: { mime_type: mm[1], data: mm[2] } });
+            parts.push({ text: m.text || "(gambar)" });
+            return { role: m.role === "assistant" ? "model" : "user", parts };
+          })
+        })
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      return ((d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || []).map(p => p.text || "").join("");
+    },
+    async () => {
+      if (!CLOUD_FALLBACK_URL) throw new Error("cadangan cloud belum diatur");
+      const r = await fetch(CLOUD_FALLBACK_URL, {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: sig,
+        body: JSON.stringify({ model, messages: msgs.slice(-8).map(m => ({ role: m.role, content: m.text })) })
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      return d.text || d.reply || "";
+    }
+  ];
+  let lastErr = new Error("layanan AI belum dikonfigurasi");
+  for (const route of routes) {
+    try { const t = await route(); if (t && t.trim()) return t; }
+    catch (e) { if (e.name === "AbortError") throw e; lastErr = e; }
+  }
+  throw lastErr;
+}
+
+/* ===== Aksi pesan ===== */
+function logClick(e) {
+  const t = e.target;
+  if (t.hasAttribute && t.hasAttribute("data-zoom")) { $("#lbImg").src = t.src; $("#lb").classList.add("on"); return; }
+  const b = t.closest("button");
+  if (!b) return;
+  if (b.classList.contains("cp")) { copyText(b.closest("pre").querySelector("code").textContent); return; }
+  const el = b.closest(".msg"), c = cur();
+  if (!el || !c) return;
+  const i = +el.dataset.i, m = c.msgs[i], act = b.dataset.act;
+  if (!m) return;
+  if (act === "copy") copyText(m.text);
+  else if (act === "tts") speak(m.text);
+  else if (act === "art") openArt(findArtifact(m.text));
+  else if (busy) return;
+  else if (act === "edit") {
+    $("#inp").value = m.text; pendingImg = m.img || null;
+    c.msgs.splice(i); save(); renderAll(); renderPreview(); autoGrow(); $("#inp").focus();
+  }
+  else if (act === "regen") { c.msgs.splice(i); save(); renderAll(); generate(); }
+}
+function speak(text) {
+  if (!("speechSynthesis" in window)) return toast("Pembacaan suara tidak didukung browser ini");
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  const u = new SpeechSynthesisUtterance(String(text).replace(/[*#`>|_~-]+/g, " ").slice(0, 4000));
+  u.lang = "id-ID";
+  speechSynthesis.speak(u);
+}
+
+/* ===== Lampiran gambar ===== */
+function compress(file) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onerror = reject;
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = reject;
+      im.onload = () => {
+        const s = Math.min(1, 1024 / Math.max(im.width, im.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.max(1, Math.round(im.width * s));
+        cv.height = Math.max(1, Math.round(im.height * s));
+        const g = cv.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+        g.drawImage(im, 0, 0, cv.width, cv.height);
+        resolve(cv.toDataURL("image/jpeg", 0.8));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+async function addImage(file) {
+  if (!file || !file.type || !file.type.startsWith("image/")) return;
+  try { pendingImg = await compress(file); renderPreview(); }
+  catch (e) { toast("Gambar tidak dapat dibaca"); }
+}
+function onPaste(e) {
+  const items = (e.clipboardData && e.clipboardData.items) || [];
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].type && items[i].type.startsWith("image/")) { e.preventDefault(); addImage(items[i].getAsFile()); break; }
+  }
+}
+function bindDrop() {
+  const box = $("#drop");
+  ["dragenter", "dragover"].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.style.borderColor = "var(--red)"; }));
+  ["dragleave", "drop"].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.style.borderColor = ""; }));
+  box.addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) addImage(f); });
+  window.addEventListener("dragover", e => e.preventDefault());
+  window.addEventListener("drop", e => e.preventDefault());
+}
+
+/* ===== Dikte suara ===== */
+function toggleMic() {
+  if (!SR) return toast("Dikte suara tidak didukung browser ini");
+  if (rec) { rec.stop(); return; }
+  const inp = $("#inp");
+  const base = inp.value.trim() ? inp.value.trim() + " " : "";
+  rec = new SR();
+  rec.lang = "id-ID"; rec.interimResults = true; rec.continuous = false;
+  rec.onresult = e => { let s = ""; for (let i = 0; i < e.results.length; i++) s += e.results[i][0].transcript; inp.value = base + s; autoGrow(); };
+  rec.onend = rec.onerror = () => { rec = null; $("#mic").classList.remove("on"); };
+  try { rec.start(); $("#mic").classList.add("on"); } catch (e) { rec = null; }
+}
+
+/* ===== Panel Live Artifact Preview ===== */
+function openArt(code) { if (!code) return; artCode = code; $("#art").classList.add("on"); reloadArt(); }
+function reloadArt() { const f = $("#frame"); f.srcdoc = ""; setTimeout(() => { f.srcdoc = artCode; }, 30); }
+function closeArt() { $("#art").classList.remove("on"); $("#frame").srcdoc = ""; }
+
+/* ===== Sidebar & tema ===== */
+function openSide() { $("#side").classList.add("open"); $("#scrim").classList.add("on"); }
+function closeSide() { $("#side").classList.remove("open"); $("#scrim").classList.remove("on"); }
+function toggleTheme() {
+  const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", next);
+  SafeStorage.set("amf_theme", next);
+}
+
+/* ===== Inisialisasi ===== */
+function setFav() {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#090203"/><rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#DC143C" stroke-width="4"/><text x="32" y="43" font-family="Georgia,serif" font-size="34" font-weight="700" text-anchor="middle" fill="#DC143C">A</text></svg>';
+  const l = document.createElement("link");
+  l.rel = "icon"; l.type = "image/svg+xml";
+  l.href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  document.head.appendChild(l);
+}
+function buildDrips() {
+  $("#drips").innerHTML = Array.from({ length: 14 }, (_, i) =>
+    `<span class="drip" style="left:${(i * 7.3 + 3) % 100}%;animation-delay:${((i * 0.37) % 2.2).toFixed(2)}s"></span>`).join("");
+}
+function bindEvents() {
+  $("#enter").onclick = enter;
+  $("#newBtn").onclick = newChat;
+  $("#q").oninput = renderList;
+  $("#list").onclick = listClick;
+  $("#log").onclick = logClick;
+  $("#model").onchange = () => { const c = cur(); if (c) { c.model = $("#model").value; save(); } };
+  $("#menuBtn").onclick = () => ($("#side").classList.contains("open") ? closeSide() : openSide());
+  $("#scrim").onclick = closeSide;
+  $("#themeBtn").onclick = toggleTheme;
+  $("#aboutBtn").onclick = () => $("#about").classList.add("on");
+  $("#aboutX").onclick = () => $("#about").classList.remove("on");
+  $("#about").onclick = e => { if (e.target.id === "about") $("#about").classList.remove("on"); };
+  $("#lb").onclick = () => $("#lb").classList.remove("on");
+  $("#inp").oninput = autoGrow;
+  $("#inp").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendMessage(); } };
+  $("#send").onclick = () => (busy ? stopGen() : sendMessage());
+  $("#attach").onclick = () => $("#file").click();
+  $("#file").onchange = e => { const f = e.target.files[0]; if (f) addImage(f); e.target.value = ""; };
+  $("#prev").onclick = e => { if (e.target.closest("#rmImg")) { pendingImg = null; renderPreview(); } };
+  $("#mic").onclick = toggleMic;
+  document.addEventListener("paste", onPaste);
+  $("#artRe").onclick = reloadArt;
+  $("#artX").onclick = closeArt;
+  $("#artCp").onclick = () => copyText(artCode);
+  $("#artDl").onclick = () => download("amf-id-artifact.html", artCode, "text/html");
+  bindDrop();
+}
+function init() {
+  setFav();
+  const th = SafeStorage.get("amf_theme");
+  if (th) document.documentElement.setAttribute("data-theme", th);
+  load(); buildDrips(); bindEvents(); renderAll();
+}
+try { init(); } catch (e) { console.error(e); }
+</script>
+</body>
+</html>
